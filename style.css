@@ -108,3 +108,17 @@ footer { flex-wrap:wrap; }
 .project-wide .project-gallery:has(.gallery-prev) .slide-title{grid-column:2;grid-row:1;align-self:end}
 .project-wide .project-gallery:has(.gallery-prev) .slide-description{grid-column:2;grid-row:2/4;align-self:start}
 }
+
+/* Keep expanded certificate controls and navigation accessible. */
+@media(max-width:700px){section{scroll-margin-top:160px}}
+
+/* Grouped competition showcases */
+.competition-showcases{display:grid;gap:24px}.competition-showcase h3{font-size:clamp(24px,3vw,34px)}.competition-years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.competition-year{min-width:0;border-top:1px solid var(--line);padding-top:14px}.competition-year h4{margin:8px 0 12px;font-size:16px}.competition-award{display:block;color:var(--red);font-size:21px;line-height:1.3;margin:5px 0}.competition-year p{font-size:14px;margin:12px 0 0}.competition-nus .competition-award{font-size:15px;color:#625a50}.competition-nus .gallery-slide img{height:100%;width:100%;object-fit:contain}.competition-nus h3{font-size:27px}@media(max-width:700px){.competition-years{grid-template-columns:1fr;gap:20px}}
+
+/* Larger portrait poster previews, with matching gallery heights. */
+.competition-nus .gallery-slide a{height:clamp(340px,43vw,500px);background:transparent;padding:0;}
+.competition-nus .gallery-slide img{width:100%;height:100%;object-fit:contain;margin:0;border-radius:4px;}
+.competition-nus .competition-year{display:flex;flex-direction:column;}
+.competition-nus .competition-year h4{min-height:2.7em;}
+.competition-nus .gallery-controls{min-height:48px;}
+@media(max-width:700px){.competition-nus .gallery-slide a{height:clamp(300px,115vw,500px)}.competition-nus .competition-year h4{min-height:0}}

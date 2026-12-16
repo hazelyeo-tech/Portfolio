@@ -18,7 +18,8 @@ function updateScroll(){
  const max=document.documentElement.scrollHeight-innerHeight;
  progress.style.transform=`scaleX(${max>0?Math.min(1,Math.max(0,scrollY/max)):0})`;
  const sections=[...document.querySelectorAll('section[id]')];
- const current=sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.35).pop() || sections[0];
+ const headerBottom=document.querySelector('header').getBoundingClientRect().bottom;
+ const current=(max>0 && scrollY>=max-2) ? sections.at(-1) : (sections.filter(s=>s.getBoundingClientRect().top<=Math.max(headerBottom+24,innerHeight*.25)).pop() || sections[0]);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',!!current&&a.hash==='#'+current.id));
 }
 window.addEventListener('scroll',updateScroll,{passive:true}); window.addEventListener('resize',updateScroll); updateScroll();
@@ -31,3 +32,15 @@ const viewer=document.querySelector('#viewer');document.querySelectorAll('.cert'
 
 
  document.querySelectorAll('.project-gallery').forEach(g=>{const slides=[...g.querySelectorAll('.gallery-slide')],p=g.querySelector('.gallery-prev'),n=g.querySelector('.gallery-next'),c=g.querySelector('.gallery-count');if(!p)return;let i=0,x=0;function show(j){i=(j+slides.length)%slides.length;slides.forEach((s,k)=>s.hidden=k!==i);c.textContent=slides[i].querySelector('.slide-title')?`${i+1} / ${slides.length}`:`${i+1} / ${slides.length} · ${slides[i].querySelector('img').alt}`;}p.onclick=()=>show(i-1);n.onclick=()=>show(i+1);g.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(i+(e.key==='ArrowRight'?1:-1));}});g.addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});g.addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)show(i+(d<0?1:-1));},{passive:true});show(0);});
+
+const certToggle = document.querySelector('#toggle-certificates');
+if (certToggle) {
+ const extraCerts = [...document.querySelectorAll('[data-extra-cert]')];
+ certToggle.addEventListener('click', () => {
+  const expanded = certToggle.getAttribute('aria-expanded') === 'true';
+  extraCerts.forEach(c => { c.hidden = expanded; });
+  certToggle.setAttribute('aria-expanded', String(!expanded));
+  certToggle.textContent = expanded ? 'View More Certificates (10)' : 'Show Less';
+  if (expanded) certToggle.scrollIntoView({block:'nearest'});
+ });
+}
